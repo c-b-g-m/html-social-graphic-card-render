@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--
+  Neutral demo template for html-social-graphic-card-render.
+  Authored from scratch as a generic starting point — replace the palette, fonts, logo, and layout
+  with your own brand. The engine fills any UPPER_SNAKE placeholder written as double brackets from
+  a slots object, and rewrites the relative href/src refs below to absolute file:// URLs at render
+  time (resolved against this file's directory).
+
+  Slots used here: LOGO_LABEL, EYEBROW, QUOTE_LEAD, QUOTE_KEYWORD, QUOTE_TAIL, NAME, ROLE
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="card.css" />
+</head>
+<body>
+  <div class="card">
+    <header class="top">
+      <img class="logo" src="assets/logo.svg" alt="" />
+      <span class="logo-label">[[LOGO_LABEL]]</span>
+    </header>
+
+    <p class="eyebrow">[[EYEBROW]]</p>
+
+    <blockquote class="quote">
+      [[QUOTE_LEAD]] <span class="accent">[[QUOTE_KEYWORD]]</span>[[QUOTE_TAIL]]
+    </blockquote>
+
+    <footer class="byline">
+      <span class="name">[[NAME]]</span>
+      <span class="role">[[ROLE]]</span>
+    </footer>
+  </div>
+</body>
+</html>

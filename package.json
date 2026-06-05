@@ -1,0 +1,31 @@
+{
+  "name": "html-social-graphic-card-render",
+  "version": "0.1.0",
+  "description": "Template repo: render a slot-filled HTML card to a PNG via headless Chrome. Text in, image out.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "html-to-png",
+    "social-card",
+    "og-image",
+    "headless-chrome",
+    "screenshot",
+    "template"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "demo": "tsx examples/render-demo.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.8"
+  }
+}

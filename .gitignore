@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# build / render output
+out/
+*.tsbuildinfo
+
+# secrets — never commit
+.env
+.env.*
+!.env.example
+
+# os / editor
+.DS_Store
+.vercel
+
+# local agent context — keep out of the public repo (references private origin/client context)
+SOUL.md
+CLAUDE.md
+

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Provide a real Chromium for the end-to-end render smoke test below.
+      - name: Install Chromium
+        uses: browser-actions/setup-chrome@v2
+        id: setup-chrome
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      # Genuine end-to-end proof: fill the demo template and screenshot it with real Chromium,
+      # then assert a non-empty PNG was produced. Unit tests mock Chrome; this does not.
+      - name: Render smoke test (real Chromium)
+        env:
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: |
+          npm run demo
+          test -s out/demo.png || { echo "demo.png missing or empty"; exit 1; }
+          echo "Rendered $(du -h out/demo.png | cut -f1) PNG"
